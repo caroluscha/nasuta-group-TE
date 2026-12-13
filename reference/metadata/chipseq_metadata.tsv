@@ -1,0 +1,49 @@
+Chip_ID	Input_ID	spec	tis	mark	rep	sample	rep_name	Genome
+DBCC051A10	DBCC051A12	alb	ova	H3K9me3	rep1	alb_ova_H3K9me3	alb_ova_H3K9me3_rep1	dalbomicans_03
+DBCC051A11	DBCC051A12	alb	ova	H3	rep1	alb_ova_H3	alb_ova_H3_rep1	dalbomicans_03
+DBCC051A13	DBCC051A15	alb	ova	H3K9me3	rep2	alb_ova_H3K9me3	alb_ova_H3K9me3_rep2	dalbomicans_03
+DBCC051A14	DBCC051A15	alb	ova	H3	rep2	alb_ova_H3	alb_ova_H3_rep2	dalbomicans_03
+DBCC051A16	DBCC051A18	alb	ova	H3K9me3	rep3	alb_ova_H3K9me3	alb_ova_H3K9me3_rep3	dalbomicans_03
+DBCC051A17	DBCC051A18	alb	ova	H3	rep3	alb_ova_H3	alb_ova_H3_rep3	dalbomicans_03
+DBCC051A01	DBCC051A03	alb	tes	H3K9me3	rep1	alb_tes_H3K9me3	alb_tes_H3K9me3_rep1	dalbomicans_03
+DBCC051A02	DBCC051A03	alb	tes	H3	rep1	alb_tes_H3	alb_tes_H3_rep1	dalbomicans_03
+DBCC051A04	DBCC051A06	alb	tes	H3K9me3	rep2	alb_tes_H3K9me3	alb_tes_H3K9me3_rep2	dalbomicans_03
+DBCC051A05	DBCC051A06	alb	tes	H3	rep2	alb_tes_H3	alb_tes_H3_rep2	dalbomicans_03
+DBCC051A07	DBCC051A09	alb	tes	H3K9me3	rep3	alb_tes_H3K9me3	alb_tes_H3K9me3_rep3	dalbomicans_03
+DBCC051A08	DBCC051A09	alb	tes	H3	rep3	alb_tes_H3	alb_tes_H3_rep3	dalbomicans_03
+DBCC050E04	DBCC050E06	kep	ova	H3K9me3	rep1	kep_ova_H3K9me3	kep_ova_H3K9me3_rep1	dkepuluana_03
+DBCC050E05	DBCC050E06	kep	ova	H3	rep1	kep_ova_H3	kep_ova_H3_rep1	dkepuluana_03
+DBCC050E10	DBCC050E12	kep	ova	H3K9me3	rep2	kep_ova_H3K9me3	kep_ova_H3K9me3_rep2	dkepuluana_03
+DBCC050E11	DBCC050E12	kep	ova	H3	rep2	kep_ova_H3	kep_ova_H3_rep2	dkepuluana_03
+DBCC050E01	DBCC050E03	kep	tes	H3K9me3	rep1	kep_tes_H3K9me3	kep_tes_H3K9me3_rep1	dkepuluana_03
+DBCC050E02	DBCC050E03	kep	tes	H3	rep1	kep_tes_H3	kep_tes_H3_rep1	dkepuluana_03
+DBCC050E07	DBCC050E09	kep	tes	H3K9me3	rep2	kep_tes_H3K9me3	kep_tes_H3K9me3_rep2	dkepuluana_03
+DBCC050E08	DBCC050E09	kep	tes	H3	rep2	kep_tes_H3	kep_tes_H3_rep2	dkepuluana_03
+DBCC049E5	DBCC049E6	nas	fcar	H3	rep1	nas_fcar_H3	nas_fcar_H3_rep1	dnasuta_00
+DBCC049F5	DBCC049F6	nas	fcar	H3K9me3	rep1	nas_fcar_H3K9me3	nas_fcar_H3K9me3_rep1	dnasuta_00
+DBCC049E7	DBCC049E8	nas	mcar	H3	rep1	nas_mcar_H3	nas_mcar_H3_rep1	dnasuta_00
+DBCC049F7	DBCC049F8	nas	mcar	H3K9me3	rep1	nas_mcar_H3K9me3	nas_mcar_H3K9me3_rep1	dnasuta_00
+DBCC049E1	DBCC049E2	nas	ova	H3	rep1	nas_ova_H3	nas_ova_H3_rep1	dnasuta_00
+DBCC049F1	DBCC049F2	nas	ova	H3K9me3	rep1	nas_ova_H3K9me3	nas_ova_H3K9me3_rep1	dnasuta_00
+DBCC050B04	DBCC050B06	nas	ova	H3K9me3	rep2	nas_ova_H3K9me3	nas_ova_H3K9me3_rep2	dnasuta_00
+DBCC050B05	DBCC050B06	nas	ova	H3	rep2	nas_ova_H3	nas_ova_H3_rep2	dnasuta_00
+DBCC049E3	DBCC049E4	nas	tes	H3	rep1	nas_tes_H3	nas_tes_H3_rep1	dnasuta_00
+DBCC049F3	DBCC049F4	nas	tes	H3K9me3	rep1	nas_tes_H3K9me3	nas_tes_H3K9me3_rep1	dnasuta_00
+DBCC050B01	DBCC050B03	nas	tes	H3K9me3	rep2	nas_tes_H3K9me3	nas_tes_H3K9me3_rep2	dnasuta_00
+DBCC050B02	DBCC050B03	nas	tes	H3	rep2	nas_tes_H3	nas_tes_H3_rep2	dnasuta_00
+DBCC050C04	DBCC050C06	pal	ova	H3K9me3	rep1	pal_ova_H3K9me3	pal_ova_H3K9me3_rep1	dpallidifrons_PN175
+DBCC050C05	DBCC050C06	pal	ova	H3	rep1	pal_ova_H3	pal_ova_H3_rep1	dpallidifrons_PN175
+DBCC050C10	DBCC050C12	pal	ova	H3K9me3	rep2	pal_ova_H3K9me3	pal_ova_H3K9me3_rep2	dpallidifrons_PN175
+DBCC050C11	DBCC050C12	pal	ova	H3	rep2	pal_ova_H3	pal_ova_H3_rep2	dpallidifrons_PN175
+DBCC050C01	DBCC050C03	pal	tes	H3K9me3	rep1	pal_tes_H3K9me3	pal_tes_H3K9me3_rep1	dpallidifrons_PN175
+DBCC050C02	DBCC050C03	pal	tes	H3	rep1	pal_tes_H3	pal_tes_H3_rep1	dpallidifrons_PN175
+DBCC050C07	DBCC050C09	pal	tes	H3K9me3	rep2	pal_tes_H3K9me3	pal_tes_H3K9me3_rep2	dpallidifrons_PN175
+DBCC050C08	DBCC050C09	pal	tes	H3	rep2	pal_tes_H3	pal_tes_H3_rep2	dpallidifrons_PN175
+DBCC050D04	DBCC050D06	sul	ova	H3K9me3	rep1	sul_ova_H3K9me3	sul_ova_H3K9me3_rep1	dsulfurigaster_01
+DBCC050D05	DBCC050D06	sul	ova	H3	rep1	sul_ova_H3	sul_ova_H3_rep1	dsulfurigaster_01
+DBCC050D10	DBCC050D12	sul	ova	H3K9me3	rep2	sul_ova_H3K9me3	sul_ova_H3K9me3_rep2	dsulfurigaster_01
+DBCC050D11	DBCC050D12	sul	ova	H3	rep2	sul_ova_H3	sul_ova_H3_rep2	dsulfurigaster_01
+DBCC050D01	DBCC050D03	sul	tes	H3K9me3	rep1	sul_tes_H3K9me3	sul_tes_H3K9me3_rep1	dsulfurigaster_01
+DBCC050D02	DBCC050D03	sul	tes	H3	rep1	sul_tes_H3	sul_tes_H3_rep1	dsulfurigaster_01
+DBCC050D07	DBCC050D09	sul	tes	H3K9me3	rep2	sul_tes_H3K9me3	sul_tes_H3K9me3_rep2	dsulfurigaster_01
+DBCC050D08	DBCC050D09	sul	tes	H3	rep2	sul_tes_H3	sul_tes_H3_rep2	dsulfurigaster_01

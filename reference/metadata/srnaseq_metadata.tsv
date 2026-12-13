@@ -1,0 +1,21 @@
+Library	Species	Tissue	Replicate	Species_Tissue	# of reads	# of mapped reads	% mapped	Genome
+DBCC052B03	alb	ova	rep1	alb_ova	45489810	40447320	0.8891512187	dalbomicans_03.fasta
+DBCC052B04	alb	ova	rep2	alb_ova	62545126	56644494	0.9056580044	dalbomicans_03.fasta
+DBCC052B01	alb	tes	rep1	alb_tes	20903963	18407077	0.8805544193	dalbomicans_03.fasta
+DBCC052B02	alb	tes	rep2	alb_tes	25000115	21549518	0.8619767549	dalbomicans_03.fasta
+DBCC047B1	kep	ova	rep1	kep_ova	36581805	34256244	0.9364284786	dkepuluana_03.fasta
+DBCC052C02	kep	ova	rep2	kep_ova	48876858	42501748	0.8695679252	dkepuluana_03.fasta
+DBCC047B2	kep	tes	rep1	kep_tes	11479263	6318972	0.5504684404	dkepuluana_03.fasta
+DBCC052C01	kep	tes	rep2	kep_tes	26080156	10580318	0.4056846132	dkepuluana_03.fasta
+DBCC047D1	nas	ova	rep1	nas_ova	61517142	57259870	0.9307953546	dnasuta_00.fasta
+DBCC052F02	nas	ova	rep2	nas_ova	40020911	33164015	0.8286671685	dnasuta_00.fasta
+DBCC047D2	nas	tes	rep1	nas_tes	42278759	23291856	0.5509115346	dnasuta_00.fasta
+DBCC052F01	nas	tes	rep2	nas_tes	29041602	22588894	0.7778115684	dnasuta_00.fasta
+DBCC047C1	pal	ova	rep1	pal_ova	51675528	47851216	0.9259937509	dpallidifrons_PN175.fasta
+DBCC052D02	pal	ova	rep2	pal_ova	52652564	44729555	0.8495228267	dpallidifrons_PN175.fasta
+DBCC047C2	pal	tes	rep1	pal_tes	44505966	24870268	0.5588075091	dpallidifrons_PN175.fasta
+DBCC052D01	pal	tes	rep2	pal_tes	37871046	28636242	0.7561513352	dpallidifrons_PN175.fasta
+DBCC047E1	sul	ova	rep1	sul_ova	28362218	25056124	0.8834331645	dsulfurigaster_01.fasta
+DBCC052E02	sul	ova	rep2	sul_ova	41342001	36543470	0.883930848	dsulfurigaster_01.fasta
+DBCC047E2	sul	tes	rep1	sul_tes	52422261	41344314	0.788678573	dsulfurigaster_01.fasta
+DBCC052E01	sul	tes	rep2	sul_tes	24025003	20680336	0.8607839092	dsulfurigaster_01.fasta

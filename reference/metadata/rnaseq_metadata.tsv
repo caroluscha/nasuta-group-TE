@@ -1,0 +1,21 @@
+Sample_ID	Genome	Species	Tissue	Sex	Replicate	tis	spec
+DBKC08M	dalbomicans_03	D. albomicans	ovary	female	rep1	ova	alb
+DBKC08N	dalbomicans_03	D. albomicans	ovary	female	rep2	ova	alb
+DBKC08O	dalbomicans_03	D. albomicans	testis	male	rep1	tes	alb
+DBKC08P	dalbomicans_03	D. albomicans	testis	male	rep2	tes	alb
+DBKC08G	dkepuluana_03	D. kepuluana	ovary	female	rep1	ova	kep
+DBKC08H	dkepuluana_03	D. kepuluana	ovary	female	rep2	ova	kep
+DBKC08I	dkepuluana_03	D. kepuluana	testis	male	rep1	tes	kep
+DBKC08J	dkepuluana_03	D. kepuluana	testis	male	rep2	tes	kep
+DBKC08Q	dnasuta_00	D. nasuta	ovary	female	rep1	ova	nas
+DBKC08R	dnasuta_00	D. nasuta	ovary	female	rep2	ova	nas
+DBKC08S	dnasuta_00	D. nasuta	testis	male	rep1	tes	nas
+DBKC08T	dnasuta_00	D. nasuta	testis	male	rep2	tes	nas
+DBKC08K	dpallidifrons_PN175	D. pallidifrons	ovary	female	rep1	ova	pal
+DBKC08L	dpallidifrons_PN175	D. pallidifrons	ovary	female	rep2	ova	pal
+DBKC08A	dpallidifrons_PN175	D. pallidifrons	testis	male	rep1	tes	pal
+DBKC08B	dpallidifrons_PN175	D. pallidifrons	testis	male	rep2	tes	pal
+DBKC08U	dsulfurigaster_01	D. s. sulfurigaster	ovary	female	rep1	ova	sul
+DBKC08V	dsulfurigaster_01	D. s. sulfurigaster	ovary	female	rep2	ova	sul
+DBKC08W	dsulfurigaster_01	D. s. sulfurigaster	testis	male	rep1	tes	sul
+DBKC08X	dsulfurigaster_01	D. s. sulfurigaster	testis	male	rep2	tes	sul

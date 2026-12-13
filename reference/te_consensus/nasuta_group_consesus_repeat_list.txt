@@ -1,0 +1,318 @@
+Pi.r5-3867	LTR	Gypsy	11177
+Nt.Gypsy-16	LTR	Gypsy	8932
+As.r5-13398	LTR	Gypsy	8595
+As.r5-1491	LTR	Pao	8415
+Bm.Gypsy-47	LTR	Gypsy	8317
+As.Gypsy-33	LTR	Gypsy	8005
+Bm.Gypsy-42	LTR	Gypsy	7925
+As.Gypsy-32	LTR	Gypsy	7911
+As.Gypsy-10	LTR	Gypsy	7561
+Bm.Gypsy-56	LTR	Gypsy	7521
+Am.Gypsy-20	LTR	Gypsy	7267
+Am.Gypsy-23	LTR	Gypsy	7049
+Pi.Gypsy-3	LTR	Gypsy	6907
+Kl.Gypsy-28	LTR	Gypsy	6763
+Pi.r5-2599	LTR	Gypsy	6755
+Bm.Gypsy-39	LTR	Gypsy	6610
+Nt.Gypsy-21	LTR	Gypsy	6349
+Pi.Gypsy-1	LTR	Gypsy	6317
+Am.Gypsy-25	LTR	Gypsy	6283
+Am.r1-42	LTR	Gypsy	6281
+Am.Gypsy-33	LTR	Gypsy	6170
+As.r4-534	LTR	Gypsy	6008
+Nt.r5-17558	LTR	Gypsy	5909
+Bm.Gypsy-31	LTR	Gypsy	5719
+Bm.Gypsy-22	LTR	Gypsy	5656
+As.r6-2506	LTR	Copia	5505
+Pi.Gypsy-7	LTR	Gypsy	5435
+Bm.r1-32	LINE	LOA	5290
+Pi.Gypsy-4	LTR	Gypsy	5289
+Pi.r5-535	LINE	R1	5284
+Bm.Gypsy-36	LTR	Gypsy	5252
+Su.unknown-1	LTR	unknown	5233
+As.Gypsy-40	LTR	Gypsy	5204
+Bm.Gypsy-20	LTR	Gypsy	5150
+Pi.r1-23	LINE	Jockey	5147
+Am.Gypsy-9	LTR	Gypsy	5000
+Nt.Gypsy-10	LTR	Gypsy	4923
+As.Gypsy-31	LTR	Gypsy	4736
+As.Gypsy-38	LTR	Gypsy	4715
+As.r5-3013	LINE	Jockey	4680
+Su.Gypsy-4	LTR	Gypsy	4677
+As.r5-2184	LINE	CR1	4665
+Su.Gypsy-11	LTR	Gypsy	4622
+Pi.Copia-12	LTR	Copia	4657
+As.Gypsy-17	LTR	Gypsy	4575
+Su.Gypsy-14	LTR	Gypsy	4461
+Nt.r1-85	LTR	Gypsy	4460
+As.r5-17939	Unknown		4448
+Nt.Gypsy-23	LTR	Gypsy	4443
+Su.r1-97	LTR	Gypsy	4430
+As.r1-122	LINE	R1	4422
+Pi.Copia-14	LTR	Copia	4413
+Bm.Copia-2	LTR	Copia	4409
+Am.Gypsy-16	LTR	Gypsy	4390
+Am.Gypsy-10	LTR	Gypsy	4171
+As.Gypsy-7	LTR	Gypsy	4203
+Am.r5-1904	LTR	Pao	4249
+Bm.unknown-3	LTR	unknown	4202
+Kl.Gypsy-32	LTR	Gypsy	4093
+Su.Gypsy-16	LTR	Gypsy	4055
+Pi.unknown-1	LTR	unknown	4043
+Kl.Gypsy-18	LTR	Gypsy	4027
+Pi.Gypsy-24	LTR	Gypsy	3687
+Am.r1-51	LTR	Gypsy	3667
+Nt.r5-7282	LTR	Gypsy	3605
+Am.r5-1147	LINE	Jockey	3551
+Am.unknown-8	LTR	unknown	3436
+Nt.r5-7656	LINE	RTE-BovB	3272
+As.r5-4465	LINE	RTE-BovB	3250
+Kl.r5-17165	LINE	RTE-BovB	3249
+Kl.Gypsy-1	LTR	Gypsy	3035
+Pi.r5-9765	Unknown		2934
+As.r6-93	Unknown		2861
+As.r5-4281	LTR	Gypsy	2728
+Pi.r1-107	LTR	Copia	2675
+Su.r5-1247	LINE	Jockey	2674
+Am.r1-70	LTR	Gypsy	2657
+Kl.r1-90	LTR	Gypsy	2580
+Am.r1-77	LTR	Gypsy	2565
+Nt.r5-8385	DNA	CMC-EnSpm	2464
+Am.r1-93	LTR	Gypsy	2440
+Pi.r1-27	DNA	hAT-Ac	2440
+As.Gypsy-18	LTR	Gypsy	2328
+Kl.r4-2719	LTR	Gypsy	2282
+Am.r5-93	LINE	CR1	2162
+Su.r5-14186	Unknown		2135
+Nt.r5-1102	DNA	TcMar-Tc1	2108
+Nt.unknown-3	LTR	unknown	1973
+As.unknown-3	LTR	unknown	1911
+Nt.r1-34	Unknown		1899
+Nt.r5-9340	LINE	Jockey	1887
+As.r5-16233	LTR	Gypsy	1796
+Kl.r1-91	LTR	Gypsy	1788
+Pi.r5-9494	LTR	Gypsy	1771
+Su.r1-135	LINE	L1	1771
+Nt.r2-46	RC	Helitron	770
+Pi.r6-53	Unknown		1727
+Am.r5-8562	DNA	TcMar-Tc1	1722
+Su.r1-114	LTR	Gypsy	1707
+Pi.r1-64	DNA	TcMar-Tc1	1706
+Am.r5-10232	DNA	TcMar-Tc1	1679
+Am.r1-54	DNA	TcMar-Tc1	1659
+Am.r1-37	DNA	TcMar-Tc1	1652
+Nt.r4-1583	Unknown		1635
+Pi.r5-3016	DNA	TcMar-Tc1	1633
+Pi.r5-9047	DNA	Transib	1632
+Nt.r1-53	Unknown		1293
+As.r5-10295	LINE	Jockey	1574
+Kl.r5-3618	DNA	Transib	1568
+Su.r6-2034	Unknown		1542
+As.r1-24	DNA	Maverick	1526
+Am.r5-7574	Unknown		1520
+As.r5-871	RC	Helitron	1513
+As.r5-28644	Unknown		1512
+As.r1-22	DNA	Maverick	1500
+Am.r1-120	LTR	Gypsy	1486
+As.r5-253	Unknown		1486
+Su.r1-68	DNA	TcMar-Tc1	1479
+Bm.r1-69	Unknown		1468
+Am.r1-30	Unknown		1428
+Am.r6-2964	Unknown		1402
+Pi.r4-2314	LINE	Jockey	1392
+Nt.r5-17577	DNA	CMC-Transib	1391
+Su.r1-81	Unknown		1266
+Bm.r1-112	Unknown		1333
+Am.r5-1568	LTR	Gypsy	1322
+Kl.r1-95	Unknown		1319
+As.r5-7404	Unknown		1307
+Kl.r1-85	DNA	TcMar-Mariner	1300
+As.r1-51	DNA	TcMar-Mariner	1297
+Su.r1-87	DNA	TcMar-Mariner	1296
+Bm.r1-23	DNA	TcMar-Mariner	1285
+Kl.r1-79	Unknown		1279
+Nt.r5-2365	DNA	hAT-hobo	1272
+Nt.r5-1350	Unknown		1255
+As.r5-4212	LINE	Jockey	1252
+Kl.r1-11	RC	Helitron	1250
+Am.r1-109	Unknown		1208
+Bm.r1-38	Unknown		1179
+Kl.r1-94	Unknown		1173
+Su.r1-24	LINE	L1	1155
+Pi.r5-5018	Unknown		1031
+Su.r1-30	LTR	Gypsy	1146
+Am.r5-5903	Unknown		1132
+Bm.r1-48	Unknown		1127
+Kl.r1-81	Unknown		1107
+As.r5-770	DNA	CMC-Transib	1104
+As.r5-3966	Unknown		1077
+Su.r1-27	LTR	ERVK	1076
+Su.r5-3135	DNA	CMC-Transib	1075
+Pi.r1-46	DNA	TcMar-Mariner	1063
+Pi.r1-56	DNA	TcMar-Mariner	950
+Kl.r1-42	DNA	CMC-Transib	1053
+Su.r1-22	DNA	CMC-Transib	1039
+Nt.r5-1053	DNA	hAT-Tip100	1024
+Bm.r5-3484	DNA	hAT-hATm	1017
+Am.r1-90	LTR	Gypsy	1015
+Su.r1-38	Unknown		1015
+Su.r1-15	LTR	Gypsy	998
+Pi.r1-30	DNA	hAT-Tip100	997
+Bm.r5-2434	DNA	hAT-Tip100	979
+As.r1-15	LTR	Gypsy	972
+Pi.r1-29	DNA	hAT-Tip100	966
+Am.r1-23	LINE	L2	963
+Su.r1-51	LTR	Gypsy	961
+As.r5-913	RC	Helitron	953
+Kl.r5-7767	DNA	hAT-Tip100	948
+Su.r4-87	Unknown		938
+Am.r1-87	LINE	Jockey	938
+Nt.r1-42	DNA	TcMar-Mariner	938
+As.r1-53	DNA	TcMar-Mariner	933
+As.r1-29	Unknown		854
+Bm.r6-2756	LINE	L1	920
+Nt.r1-36	DNA	TcMar-Mariner	913
+Su.r5-8802	Unknown		900
+Su.r1-3	RC	Helitron	899
+Kl.r1-113	DNA	CMC-Transib	889
+Am.r5-11670	DNA	CMC-Transib	885
+As.r5-18323	Unknown		881
+Am.r1-114	LTR	Ngaro	715
+Bm.r5-644	RC	Helitron	850
+As.r5-21943	Unknown		844
+As.r1-65	Unknown		842
+Pi.r1-51	Unknown		840
+Kl.r5-13200	Unknown		833
+Su.r1-130	Unknown		831
+Pi.r1-37	DNA	hAT-Tip100	827
+Kl.r1-37	LINE	L1	822
+Pi.r1-59	DNA	TcMar-Mariner	805
+Pi.r1-33	DNA	hAT-Tip100	802
+Pi.r1-58	Unknown		797
+Am.r5-9099	Unknown		787
+Kl.r1-110	Unknown		781
+Pi.r5-8715	Unknown		776
+Pi.r1-24	DNA	hAT-Ac	760
+Nt.r5-5753	Unknown		759
+Am.r5-3325	Unknown		753
+Pi.r1-49	DNA	TcMar-Mariner	752
+Pi.r5-443	Unknown		749
+Su.r5-31082	Unknown		749
+Su.r1-133	Unknown		745
+Su.r1-98	Unknown		742
+Bm.r1-10	DNA	CMC-Transib	716
+Pi.r5-2930	Unknown		714
+Pi.r5-4797	DNA	hAT-hobo	714
+Bm.r5-94	RC	Helitron	711
+Su.r1-134	Unknown		705
+Bm.r5-11456	Unknown		701
+Pi.r5-2832	DNA	TcMar-Tigger	665
+Am.r1-83	DNA	hAT-hobo	660
+Kl.r1-18	RC	Helitron	653
+As.r1-72	Unknown		651
+Bm.r1-100	Unknown		651
+Bm.r5-2177	Unknown		648
+As.r5-7023	DNA	TcMar-Mariner	644
+Kl.r5-2810	DNA	TcMar-Tc1	643
+Su.r1-67	DNA	hAT-Tip100	636
+Bm.r5-337	Unknown		627
+Su.r1-65	DNA	PIF-Harbinger	625
+Kl.r1-136	Unknown		619
+Bm.r5-2598	RC	Helitron	617
+Su.r1-121	Unknown		612
+Nt.r5-4532	LINE	Jockey	611
+Su.r4-694	Unknown		607
+Pi.r1-47	DNA	hAT-hobo	606
+Pi.r5-1536	Unknown		605
+As.r4-524	Unknown		601
+Su.r1-58	DNA	Zator	597
+Kl.r1-46	Unknown		596
+Su.r1-4	RC	Helitron	565
+Pi.r5-432	DNA	TcMar-Tc1	559
+Pi.r6-530	Unknown		554
+Bm.r1-86	Unknown		552
+Nt.r5-5352	DNA	TcMar-Tc1	550
+As.r1-95	Unknown		548
+Nt.r1-70	Unknown		546
+Pi.r1-95	DNA	CMC-Transib	537
+Am.r5-2933	LTR	Gypsy	533
+As.r1-126	Unknown		533
+Pi.r1-82	DNA	TcMar-Mariner	525
+Bm.r5-14450	Unknown		520
+Bm.r5-7126	DNA	MULE-MuDR	512
+Kl.r1-112	Unknown		502
+As.r5-10755	Unknown		501
+Bm.r1-7	RC	Helitron	497
+Nt.r4-3307	Unknown		497
+Nt.r1-74	Unknown		494
+As.r1-34	Unknown		491
+Bm.r5-15063	Unknown		491
+Kl.r1-106	Unknown		482
+Pi.r5-1387	Unknown		475
+Kl.r5-26885	Unknown		473
+Kl.r1-64	DNA	P	469
+Su.r1-122	Unknown		468
+As.r5-1422	Unknown		458
+Am.r6-1433	Unknown		457
+As.r5-1920	DNA	hAT-Ac	451
+Su.gi-4:14363745..14364193_LTR	LTR	Gypsy	449
+Pi.r1-48	DNA	P	447
+Bm.r1-118	Unknown		430
+Am.r4-1138	LINE	Jockey	422
+Pi.r1-79	DNA	TcMar-Mariner	422
+Nt.r5-4787	Unknown		418
+Am.r5-5508	Unknown		408
+Pi.r1-110	Unknown		408
+Kl.r5-2340	Unknown		403
+Nt.r5-5943	Unknown		398
+Pi.r1-112	LTR	Gypsy	394
+Am.r5-11545	DNA	TcMar-Tc1	388
+Bm.r1-88	Unknown		387
+Su.r5-3095	DNA	TcMar-Mariner	385
+Nt.r5-7205	DNA	hAT-Ac	380
+Pi.r1-96	DNA	PIF-Harbinger	378
+Bm.gi-4:18512800..18513171_LTR	LTR	Gypsy	372
+Pi.r1-42	Unknown		372
+Kl.r1-96	Unknown		367
+Am.r1-61	Unknown		354
+Su.r1-62	Unknown		346
+Am.r1-89	Unknown		345
+Bm.r1-57	Unknown		345
+Su.gi-2:4054246..4054585_LTR	LTR	Gypsy	340
+Am.r5-6936	Unknown		339
+As.r4-3206	Unknown		335
+Pi.r5-3075	Unknown		335
+Bm.r5-22684	Unknown		334
+Su.r5-8803	Unknown		331
+Pi.r4-1545	Unknown		329
+As.r1-114	Unknown		320
+Bm.r1-114	Unknown		318
+Su.gi-3:55096733..55097217_LTR	LTR	Copia	315
+Am.r5-13948	Unknown		314
+Am.r5-19598	Unknown		309
+Pi.r1-109	Unknown		288
+Bm.r4-1183	DNA	TcMar-Tc1	272
+Nt.r1-50	Unknown		260
+Kl.r1-108	Unknown		257
+Su.r1-6	DNA	hAT-Pegasus	257
+Pi.r5-1388	Unknown		255
+Kl.r1-124	Unknown		253
+Am.r5-7494	LINE	I	249
+As.r5-16193	Unknown		248
+Bm.r1-84	Unknown		245
+Su.r5-1993	Unknown		245
+Kl.r1-98	Unknown		244
+Su.r1-84	Unknown		243
+Nt.r5-4118	Unknown		233
+Pi.r1-99	Unknown		230
+Kl.r1-88	DNA	hAT-Ac	213
+Kl.r5-26154	Unknown		208
+As.r1-109	Unknown		204
+Kl.r5-8886	Unknown		201
+Am.r1-40a	LTR	Gypsy	2832
+Pi.r5-9732a	LTR	Gypsy	8977
+Bm.r5-5733a	LTR	Gypsy	6192
+Am.1-107a	LTR	Gypsy	11613
+Kl.r1-73a	Unknown		979
+Kl.r5-32a	DNA	CMC-Transib	1395
+Nt.unknown-2a	LTR	unknown	1692

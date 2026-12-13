@@ -1,0 +1,11 @@
+Sample_ID	Genome	Species	Tissue	Sex	tis	spec
+DBKW19_F1	dkepuluana_03	D. kepuluana	whole fly	female	ova	kep
+DBKW19_F2	dsulfurigaster_01	D. s. sulfurigaster	whole fly	female	ova	sul
+DBKW19_F3	dpallidifrons_PN175	D. pallidifrons	whole fly	female	ova	pal
+DBKW19_F4	dnasuta_00	D. nasuta	whole fly	female	ova	nas
+DBKW19_F5	dalbomicans_03	D. albomicans	whole fly	female	ova	alb
+DBKW19_M1	dkepuluana_03	D. kepuluana	whole fly	male	tes	kep
+DBKW19_M2	dsulfurigaster_01	D. s. sulfurigaster	whole fly	male	tes	sul
+DBKW19_M3	dpallidifrons_PN175	D. pallidifrons	whole fly	male	tes	pal
+DBKW19_M4	dnasuta_00	D. nasuta	whole fly	male	tes	nas
+DBKW19_M5	dalbomicans_03	D. albomicans	whole fly	male	tes	alb

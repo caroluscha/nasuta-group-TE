@@ -1,0 +1,45 @@
+# Large sequencing / alignment / reference files (keep these on the HPC, not GitHub)
+*.fastq
+*.fq
+*.fastq.gz
+*.fq.gz
+*.bam
+*.bai
+*.sam
+*.cram
+*.crai
+*.bw
+*.bigwig
+*.bedgraph
+*.bdg
+*.fa
+*.fasta
+*.fa.gz
+*.fasta.gz
+*.fai
+*.2bit
+*.amb
+*.ann
+*.bwt
+*.pac
+*.sa
+*.bt2
+*.ebwt
+
+# Raw and reference data folders (structure kept via .gitkeep)
+*/data/raw_reads/*
+reference/genomes/*
+!.gitkeep
+
+# TE consensus library is small and custom, so it is committed
+!reference/te_consensus/nasuta_group_consesus_repeat.fasta
+
+# HPC job logs
+*.out
+*.err
+slurm-*.out
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
