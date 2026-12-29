@@ -1,8 +1,8 @@
 # Figure 1A: heatmap of TE expression (log2 TPM) in ovaries and testes of each species,
 # TEs clustered, with TE class annotation
 # Run from scripts/figures/:  Rscript Figure1A_TE_expression_heatmap.R
-# Inputs:  reference/tables/nasuta_group_TE_TPM_avg_all_TE_len_adj_star_feacou_gene_sum.txt  (rna-seq/scripts/05_rnaseq_calc_TE_TPM.R)
-#          reference/te_consensus/nasuta_group_consesus_repeat_list.txt                       (reference/scripts/make_TE_list.R)
+# Inputs:  reference/tables/nasuta_group_TE_TPM_avg_all_TE_len_adj_star_feacou_gene_sum.txt  (rna-seq/scripts/04_rnaseq_calc_TE_TPM.R)
+#          reference/te_consensus/nasuta_group_consesus_repeat_list.txt                       (reference/scripts/setup/04_make_TE_list.R)
 
 library(dplyr)
 library(data.table)
@@ -25,7 +25,7 @@ out_file <- "Figure1A_TE_expression_heatmap.pdf"
 
 ### Check for the TE list ###
 if (!file.exists(file.path(TE_list_dir, TE_list_file))) {
-  stop("Missing TE list. Make it first with: Rscript ../../reference/scripts/make_TE_list.R")
+  stop("Missing TE list. Make it first with: Rscript ../../reference/scripts/setup/04_make_TE_list.R")
 }
 
 ### Open files ###

@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=med_cov_wgs
+#SBATCH --job-name=med_cov_chipseq
 ##SBATCH --partition=          # Uncomment and add partition
 ##SBATCH --account=            # Uncomment and add account
 #SBATCH --cpus-per-task=1
@@ -7,33 +7,31 @@
 
 set -euo pipefail
 
+# Median autosomal coverage of each ChIP and input library (20kb windows), used to normalize enrichment (07)
+
 # ----------------------------------------------------
-# 1. Global Directories & Parameters (Relative paths from wgs/scripts/)
+# 1. Global Directories & Parameters (Relative paths from chip-seq/scripts/)
 # ----------------------------------------------------
 med_cov="../../scripts/helper_scripts/get_med_cov.R"
-cov_dir="../processed/genome_coverage"
-out_dir="../processed/genome_coverage"
+cov_dir="../processed/coverage/20kb"
+out_dir="../processed/coverage"
 
 WIN_LABEL="20kb"
 
-# Autosomes used for the median genome coverage (same names in all five genomes)
+# Autosomes used for the median coverage (same names in all five genomes)
 chr="Muller_B,Muller_DC,Muller_E,Muller_F"
-# X chromosome
-xchr="Muller_A"
 
-out_file="${out_dir}/nasuta_group_gDNA_median_cov_${WIN_LABEL}.txt"
+out_file="${out_dir}/nasuta_group_tes_ova_chip_median_cov_${WIN_LABEL}.txt"
 
 # ----------------------------------------------------
-# 2. Median Genome Coverage
+# 2. Median Coverage
 # ----------------------------------------------------
-# Coverage files from 06_wgs_genome_mean_coverage.sh, comma separated
 files=$(ls ${cov_dir}/*_${WIN_LABEL}_sorted_meancov.bed | paste -sd ",")
 
 echo "Files: ${files}"
 echo "Autosomes: ${chr}"
-echo "X: ${xchr}"
 echo "Output: ${out_file}"
 
-Rscript "$med_cov" --files "$files" --chr "$chr" --xchr "$xchr" --out "$out_file"
+Rscript "$med_cov" --files "$files" --chr "$chr" --out "$out_file"
 
-echo "Median genome coverage table saved to $out_file."
+echo "Median coverage table saved to $out_file."

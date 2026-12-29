@@ -1,7 +1,7 @@
 # Figure 3B: log2 fold change (testes vs ovaries) of piRNA pathway genes for each species,
 # colored by significant differential expression (padj <= 0.05)
 # Run from scripts/figures/:  Rscript Figure3B_piRNA_genes_diff_express_bar.R
-# Inputs:  reference/tables/<spec>_diff_express_all_star.txt  (rna-seq/scripts/06_rnaseq_diff_express.R)
+# Inputs:  reference/tables/<spec>_diff_express_all_star.txt  (rna-seq/scripts/05_rnaseq_diff_express.R)
 #          reference/annotations/piRNA_genes_list.txt         (piRNA pathway gene IDs)
 
 library(dplyr)

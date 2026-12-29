@@ -7,28 +7,26 @@
 
 set -euo pipefail
 
-# Species genome BAMs (04): mean coverage in 20kb windows (for median coverage, 07)
-#                           and read counts in 20kb windows (for enrichment, 08)
-# TE consensus BAMs (05):   read counts over each whole TE consensus (for TE enrichment, 08)
+# Species genome BAMs (03): mean coverage in 20kb windows (for median coverage, 06)
+#                           and read counts in 20kb windows (for enrichment, 07)
+# (TE counts come from featureCounts in 04)
 
 # ----------------------------------------------------
 # 1. Global Directories (Relative paths from chip-seq/scripts/)
 # ----------------------------------------------------
 geno_bam_dir="../processed/genome_alignments"
-te_bam_dir="../processed/te_alignments"
 geno_dir="../../reference/genomes"
-te_dir="../../reference/te_consensus"
 meancov_dir="../processed/coverage/20kb"
-counts_dir="../processed/counts/20kb"
-te_counts_dir="../processed/counts/wholeTE"
+counts_root="../processed/counts"
 meta_dir="../../reference/metadata"
 
 chip_meta="${meta_dir}/chipseq_metadata.tsv"
-WIN_LABEL="20kb"     # genome windows made in wgs/scripts/02_wgs_prep_references.sh
-TE_REF="nasuta_group_consesus_repeat"
+WIN_LABEL="20kb"            # mean coverage windows
+COUNT_WINS="20kb"           # read count windows; all made in reference/scripts/setup/09_make_windows.sh
 
-mkdir -p "$meancov_dir" "$counts_dir" "$te_counts_dir"
-export geno_bam_dir te_bam_dir geno_dir te_dir meancov_dir counts_dir te_counts_dir WIN_LABEL TE_REF
+mkdir -p "$meancov_dir"
+for w in $COUNT_WINS; do mkdir -p "${counts_root}/${w}"; done
+export geno_bam_dir geno_dir meancov_dir counts_root WIN_LABEL COUNT_WINS
 
 tasks_file="chipseq_cov_tasks.tmp"
 awk -F '\t' 'NR > 1 {print $1, $9; print $2, $9}' "$chip_meta" | sort -u > "$tasks_file"
@@ -42,11 +40,8 @@ run_chipseq_coverage() {
     local sample_id=$1
     local genome=$2
     local geno_bam="${geno_bam_dir}/${sample_id}_mappedto${genome}.sorted.bam"
-    local te_bam="${te_bam_dir}/${sample_id}_mappedto${TE_REF}.sorted.bam"
     local windows="${geno_dir}/${genome}_${WIN_LABEL}.bed"
     local fai="${geno_dir}/${genome}.fasta.fai"
-    local te_windows="${te_dir}/${TE_REF}.whole.bed"
-    local te_fai="${te_dir}/${TE_REF}.fasta.fai"
 
     if [[ -f "$geno_bam" ]]; then
         # mean coverage in 20kb windows
@@ -56,22 +51,16 @@ run_chipseq_coverage() {
         rm "${out_mean}.temp"
 
         # read counts in 20kb windows
-        local out_counts="${counts_dir}/${sample_id}_mappedto${genome}_${WIN_LABEL}_sorted_counts.bed"
-        bedtools coverage -g "$fai" -a "$windows" -b "$geno_bam" -counts -sorted > "${out_counts}.temp"
-        sort -k1,1 -k2,2n "${out_counts}.temp" > "$out_counts"
-        rm "${out_counts}.temp"
+        local win
+        for win in $COUNT_WINS; do
+            local count_windows="${geno_dir}/${genome}_${win}.bed"
+            local out_counts="${counts_root}/${win}/${sample_id}_mappedto${genome}_${win}_sorted_counts.bed"
+            bedtools coverage -g "$fai" -a "$count_windows" -b "$geno_bam" -counts -sorted > "${out_counts}.temp"
+            sort -k1,1 -k2,2n "${out_counts}.temp" > "$out_counts"
+            rm "${out_counts}.temp"
+        done
     else
         echo "ERROR: Missing genome BAM for $sample_id."
-    fi
-
-    if [[ -f "$te_bam" ]]; then
-        # read counts over each whole TE consensus
-        local out_te="${te_counts_dir}/${sample_id}_mappedto${TE_REF}_wholeTE_sorted_counts.bed"
-        bedtools coverage -g "$te_fai" -a "$te_windows" -b "$te_bam" -counts -sorted > "${out_te}.temp"
-        sort -k1,1 -k2,2n "${out_te}.temp" > "$out_te"
-        rm "${out_te}.temp"
-    else
-        echo "ERROR: Missing TE BAM for $sample_id."
     fi
 
     echo "Finished: $sample_id"

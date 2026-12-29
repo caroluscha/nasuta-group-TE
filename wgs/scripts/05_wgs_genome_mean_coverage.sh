@@ -19,7 +19,7 @@ meta_dir="../../reference/metadata"
 # Format: Sample_ID (Column 1), Genome (Column 2, without .fasta)
 wgs_meta="${meta_dir}/wgs_metadata.tsv"
 
-# Window size (windows made in 02_wgs_prep_references.sh)
+# Window size (windows made in reference/scripts/setup/09_make_windows.sh)
 WIN_LABEL="20kb"
 
 mkdir -p "$out_dir"

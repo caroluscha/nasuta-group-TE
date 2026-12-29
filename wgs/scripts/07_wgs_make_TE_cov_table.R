@@ -1,5 +1,5 @@
 # Normalize TE consensus coverage by median genome coverage
-# Run from wgs/scripts/:  Rscript 08_wgs_make_TE_cov_table.R
+# Run from wgs/scripts/:  Rscript 07_wgs_make_TE_cov_table.R
 # Output: one table of log2(TE mean coverage / median autosomal coverage) and one without log2,
 #         with a row per TE and a column per species_tissue (e.g. alb_ova, alb_tes)
 

@@ -1,9 +1,9 @@
 # Figure 1C: volcano plots of TE differential expression (testes vs ovaries) for each species
 # Ovaries/testes bias TEs: padj <= 0.05 and |log2 fold change| >= 1; Y-linked TEs highlighted
 # Run from scripts/figures/:  Rscript Figure1C_TE_diff_express_volcano.R
-# Inputs:  reference/tables/<spec>_diff_express_all_star.txt           (rna-seq/scripts/06_rnaseq_diff_express.R)
-#          reference/tables/nasuta_group_TE_yenrich.txt               (wgs/scripts/09_wgs_get_y_linked_TEs.R)
-#          reference/te_consensus/nasuta_group_consesus_repeat_list.txt (reference/scripts/make_TE_list.R)
+# Inputs:  reference/tables/<spec>_diff_express_all_star.txt           (rna-seq/scripts/05_rnaseq_diff_express.R)
+#          reference/tables/nasuta_group_TE_yenrich.txt               (wgs/scripts/08_wgs_get_y_linked_TEs.R)
+#          reference/te_consensus/nasuta_group_consesus_repeat_list.txt (reference/scripts/setup/04_make_TE_list.R)
 
 library(data.table)
 library(dplyr)
@@ -24,7 +24,7 @@ yenrich_file <- "nasuta_group_TE_yenrich.txt"
 
 ### Check for the TE list ###
 if (!file.exists(paste0(TE_list_dir, TE_list_file))) {
-  stop("Missing TE list. Make it first with: Rscript ../../reference/scripts/make_TE_list.R")
+  stop("Missing TE list. Make it first with: Rscript ../../reference/scripts/setup/04_make_TE_list.R")
 }
 
 ### Open files ###
@@ -48,7 +48,7 @@ for (i in seq_along(species)) {
   TE_diff_express_tab[,padj_capped := pmin(-log10(padj), 50)]
   TE_diff_express_tab[,log2FoldChange_capped := pmax(pmin(log2FoldChange, 15), -10)]
 
-  # Y-linked TEs from 09_wgs_get_y_linked_TEs.R
+  # Y-linked TEs from 08_wgs_get_y_linked_TEs.R
   Y_TE_list <- yenrich[get(spec) == "Y-linked TEs", TE]
   Y_TE <- TE_diff_express_tab[Geneid %in% Y_TE_list]
 

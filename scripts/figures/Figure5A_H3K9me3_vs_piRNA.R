@@ -17,7 +17,7 @@ out_plots_dir <- "../../plots/"
 ### File names ###
 sRNA_CPM_file <- "TE_piRNA_CPM_gcov_norm_avgs.txt"
 #piRNA_CPM_reps_files <- list.files()
-chip_enrich_file <- "nasuta_group_all_TE_no044_chip_enrich_avg.txt"
+chip_enrich_file <- "nasuta_group_all_TE_chip_enrich_avg.txt"
 TPM_file             <- "nasuta_group_TE_TPM_avg_all_TE_len_adj_star_feacou_gene_sum_gcov_norm.txt"
 # win <- "full"
 # sRNA_CPM_file <- paste0("nasuta_group_", win, "_TE_sRNA_CPM_avg.txt")

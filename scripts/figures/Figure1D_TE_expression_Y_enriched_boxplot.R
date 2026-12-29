@@ -1,7 +1,7 @@
 # Figure 1D: TE expression (log2 TPM) in ovaries and testes for Y-enriched vs non-Y-enriched TEs, per species
 # Run from scripts/figures/:  Rscript Figure1D_TE_expression_Y_enriched_boxplot.R
-# Inputs:  reference/tables/nasuta_group_TE_TPM_avg_all_TE_len_adj_star_feacou_gene_sum.txt  (rna-seq/scripts/05_rnaseq_calc_TE_TPM.R)
-#          reference/tables/nasuta_group_TE_yenrich.txt                                      (wgs/scripts/09_wgs_get_y_linked_TEs.R)
+# Inputs:  reference/tables/nasuta_group_TE_TPM_avg_all_TE_len_adj_star_feacou_gene_sum.txt  (rna-seq/scripts/04_rnaseq_calc_TE_TPM.R)
+#          reference/tables/nasuta_group_TE_yenrich.txt                                      (wgs/scripts/08_wgs_get_y_linked_TEs.R)
 
 library(data.table)
 library(dplyr)
@@ -30,7 +30,7 @@ for (i in seq_along(species)) {
   spec_ova <- paste0(spec, "_ova")
   spec_tes <- paste0(spec, "_tes")
 
-  # Y-enriched TEs (male - female log2 coverage > 1) from 09_wgs_get_y_linked_TEs.R
+  # Y-enriched TEs (male - female log2 coverage > 1) from 08_wgs_get_y_linked_TEs.R
   Y_TEs <- yenrich[get(spec) == "Y-linked TEs", TE]
 
   # Expression data (TPM)

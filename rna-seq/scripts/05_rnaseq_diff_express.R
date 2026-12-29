@@ -1,9 +1,9 @@
 # Differential expression between testes and ovaries for each species (DESeq2, design = ~species_tissue)
 # Run twice per species: gene + repeat counts, and gene + intergenic counts
 # log2FoldChange > 0 = higher in testes (tes vs ova)
-# Run from rna-seq/scripts/:  Rscript 06_rnaseq_diff_express.R
+# Run from rna-seq/scripts/:  Rscript 05_rnaseq_diff_express.R
 # Inputs:  ../processed/featcounts/*_gene_featcounts_star.txt, *_repeat_featcounts_star.txt,
-#          *_intergenic_featcounts_star.txt                       (04_rnaseq_feature_counts.sh)
+#          *_intergenic_featcounts_star.txt                       (03_rnaseq_feature_counts.sh)
 #          ../../reference/metadata/rnaseq_metadata.tsv
 # Outputs in ../../reference/tables/:
 #          <spec>_diff_express_all_star.txt               genes + repeats

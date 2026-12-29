@@ -19,7 +19,7 @@ meta_dir="../../reference/metadata"
 # Format: Sample_ID (Column 1)
 wgs_meta="${meta_dir}/wgs_metadata.tsv"
 
-# TE consensus reference (indexed in 02_wgs_prep_references.sh)
+# TE consensus reference (indexed in reference/scripts/setup/)
 TE_REF="nasuta_group_consesus_repeat"
 WIN_LABEL="wholeTE"
 

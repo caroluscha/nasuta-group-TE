@@ -1,8 +1,8 @@
 # Figure 2A/B: genome-wide H3K9me3 enrichment (20kb windows) in ovaries vs testes for each species,
 # with repeat density track (A), and boxplots of enrichment in high vs low/moderate repeat windows (B, Wilcoxon test)
 # Run from scripts/figures/:  Rscript Figure2AB_H3K9me3_genome_wide.R
-# Inputs:  chip-seq/processed/enrich/20kb/*_20kb.enrich              (chip-seq/scripts/08_chipseq_calc_enrichment.sh)
-#          reference/annotations/<genome>_20kb_repeatfrac.bed          (reference/scripts/03_repeat_fraction_20kb_windows.sh)
+# Inputs:  chip-seq/processed/enrich/20kb/*_20kb.enrich              (chip-seq/scripts/07_chipseq_calc_enrichment.sh)
+#          reference/annotations/<genome>_20kb_repeatfrac.bed          (reference/scripts/setup/10_repeat_fraction_windows.sh)
 #          reference/metadata/chipseq_metadata.tsv
 
 library(dplyr)

@@ -1,7 +1,7 @@
 # Call Y-linked (Y-enriched) TEs from normalized TE coverage
 # A TE is Y-linked in a species when log2 male coverage - log2 female coverage > 1
 # (more than 2x the coverage in males than in females)
-# Run from wgs/scripts/:  Rscript 09_wgs_get_y_linked_TEs.R
+# Run from wgs/scripts/:  Rscript 08_wgs_get_y_linked_TEs.R
 # Output: nasuta_group_TE_yenrich.txt   (per species label: "Y-linked TEs" or "Autosome/X TEs")
 #         nasuta_group_TE_log2_mvf.txt  (per species log2 male - log2 female coverage)
 

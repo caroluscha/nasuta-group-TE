@@ -19,7 +19,7 @@ meta_dir="../../reference/metadata"
 # Format: Sample_ID (Column 1), Genome (Column 2; used in 04)
 wgs_meta="${meta_dir}/wgs_metadata.tsv"
 
-# TE consensus reference (indexed in 02_wgs_prep_references.sh)
+# TE consensus reference (indexed in reference/scripts/setup/)
 TE_REF="nasuta_group_consesus_repeat"
 
 mkdir -p "$out_dir"

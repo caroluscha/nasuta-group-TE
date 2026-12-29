@@ -1,17 +1,20 @@
-# Calculate TE TPM for each library and species/tissue averages
+# Calculate TE and gene TPM for each library and species/tissue averages
 # TE lengths from featureCounts (summed length of all genomic copies) are first replaced with the
 # consensus length of each TE, so TE RPK/TPM is per consensus length
 # TE RPK is normalized by the summed RPK of genes (x 1e6), so TE TPM is on the same scale as gene TPM
 # A second set of tables also divides TE TPM by TE genomic coverage (WGS) before log2
-# Run from rna-seq/scripts/:  Rscript 05_rnaseq_calc_TE_TPM.R
-# Inputs:  ../processed/featcounts/*_repeat_featcounts_star.txt         (04_rnaseq_feature_counts.sh)
-#          ../processed/featcounts/*_gene_featcounts_star.txt           (04_rnaseq_feature_counts.sh)
+# Run from rna-seq/scripts/:  Rscript 04_rnaseq_calc_TE_TPM.R
+# Inputs:  ../processed/featcounts/*_repeat_featcounts_star.txt         (03_rnaseq_feature_counts.sh)
+#          ../processed/featcounts/*_gene_featcounts_star.txt           (03_rnaseq_feature_counts.sh)
 #          ../../reference/te_consensus/nasuta_group_consesus_repeat_list.txt (TE, class, family, consensus length)
-#          ../../reference/tables/nasuta_group_TE_gcov_nolog.txt          (wgs/scripts/08_wgs_make_TE_cov_table.R)
+#          ../../reference/tables/nasuta_group_TE_gcov_nolog.txt          (wgs/scripts/07_wgs_make_TE_cov_table.R)
 # Outputs (log2(TPM + 0.0001)) in ../../reference/tables/:
 #          nasuta_group_TE_TPM_reps_all_TE_len_adj_star_feacou_gene_sum.txt            per replicate
 #          nasuta_group_TE_TPM_avg_all_TE_len_adj_star_feacou_gene_sum.txt             species_tissue averages
 #          ..._gcov_norm.txt versions of both                                        TPM / TE genomic coverage
+#          <species>_gene_TPM_reps_all_star_feacou_gene_sum.txt                         gene TPM per replicate
+#          <species>_gene_TPM_avg_all_star_feacou_gene_sum.txt                          gene TPM species_tissue averages
+#          (gene TPM tables are per species because each species has its own gene annotation)
 
 library(dplyr)
 library(data.table)
@@ -38,10 +41,13 @@ TE_out_avg_TPM <- paste0("nasuta_group_TE_TPM_avg_", win, "_TE_len_adj_star_feac
 TE_out_reps_TPM <- paste0("nasuta_group_TE_TPM_reps_",win, "_TE_len_adj_star_feacou_gene_sum.txt")
 TE_out_avg_TPM_gcov_norm <- sub(".txt", "_gcov_norm.txt",TE_out_avg_TPM)
 TE_out_reps_TPM_gcov_norm <- sub(".txt", "_gcov_norm.txt",TE_out_reps_TPM)
+# gene TPM files are per species (different gene sets); <spec> is filled in inside the loop
+gene_out_avg_TPM <- paste0("_gene_TPM_avg_", win, "_star_feacou_gene_sum.txt")
+gene_out_reps_TPM <- paste0("_gene_TPM_reps_", win, "_star_feacou_gene_sum.txt")
 
 ### Check for the TE list ###
 if (!file.exists(paste0(TE_list_dir, TE_list_file))) {
-  stop("Missing TE list. Make it first with: Rscript ../../reference/scripts/make_TE_list.R")
+  stop("Missing TE list. Make it first with: Rscript ../../reference/scripts/setup/04_make_TE_list.R")
 }
 
 ### Open references and data ###
@@ -144,6 +150,20 @@ for (i in seq_along(species)) {
 
   ### add pseudo counts and log2 final values
   gene_TPM_tab[, (gene_cols) := lapply(.SD, function(x) log2(x + 0.0001)), .SDcols = gene_cols]
+  ###
+
+  ### Gene TPM tables for this species (same format as the TE TPM tables)
+  ### per replicate values
+  gene_TPM_tab_all <- gene_TPM_tab[, c("Geneid", gene_cols), with = FALSE]
+  setnames(gene_TPM_tab_all, "Geneid", "Gene")
+  ### Calculate the averages for gene TPM (all replicates of each species_tissue)
+  gene_TPM_tab_avg <- data.table(Gene = gene_TPM_tab_all$Gene)
+  ova_gene_TPM_avg <- rowMeans(gene_TPM_tab_all[,..spec_ova_reps])
+  tes_gene_TPM_avg <- rowMeans(gene_TPM_tab_all[,..spec_tes_reps])
+  gene_TPM_tab_avg[,(spec_ova) := ova_gene_TPM_avg][,(spec_tes) := tes_gene_TPM_avg]
+
+  fwrite(gene_TPM_tab_all, paste0(tables_dir, spec, gene_out_reps_TPM), sep = "\t", col.names = T, row.names = F, quote = F)
+  fwrite(gene_TPM_tab_avg, paste0(tables_dir, spec, gene_out_avg_TPM), sep = "\t", col.names = T, row.names = F, quote = F)
   ###
 
   ###### Calculate TE TPM ######

@@ -1,7 +1,7 @@
 # Figure 1B: log2 male vs female TE coverage (gDNA) for each species, Y-linked TEs highlighted
 # Run from scripts/figures/:  Rscript Figure1B_TE_male_vs_female_gDNA_coverage.R
-# Inputs:  reference/tables/nasuta_group_TE_gcov.txt     (08_wgs_make_TE_cov_table.R)
-#          reference/tables/nasuta_group_TE_yenrich.txt  (09_wgs_get_y_linked_TEs.R)
+# Inputs:  reference/tables/nasuta_group_TE_gcov.txt     (07_wgs_make_TE_cov_table.R)
+#          reference/tables/nasuta_group_TE_yenrich.txt  (08_wgs_get_y_linked_TEs.R)
 
 library(data.table)
 library(ggplot2)
@@ -37,7 +37,7 @@ for (i in seq_along(species)) {
   ova_gcov <- gdna_cov[[(spec_ova)]]
   tes_gcov <- gdna_cov[[(spec_tes)]]
 
-  # Y-linked call from 09_wgs_get_y_linked_TEs.R
+  # Y-linked call from 08_wgs_get_y_linked_TEs.R
   y_linked_TE <- as.factor(yenrich[[(spec)]])
 
   gcov <- data.table(TE = TE_list,

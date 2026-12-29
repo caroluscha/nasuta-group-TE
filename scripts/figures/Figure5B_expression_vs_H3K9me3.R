@@ -17,7 +17,7 @@ win <- "all_TE"
 
 ### File names ###
 #chip_enrich_file <- "nasuta_group_TE_h3k9me3_enrich_avg.txt"
-chip_enrich_file <- "nasuta_group_all_TE_no044_chip_enrich_avg.txt"
+chip_enrich_file <- "nasuta_group_all_TE_chip_enrich_avg.txt"
 #chip_enrich_file <- paste0("nasuta_group_",win,"_TE_h3k9me3e_enrich_avg.txt")
 #TPM_file <- "nasuta_group_TE_TPM_avg_TE_len_gcov_adj_geneTPM_sum.txt"
 #TPM_file <- "nasuta_group_TE_TPM_avg_TE_len_adj_TEtrans.txt"

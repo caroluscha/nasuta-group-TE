@@ -1,6 +1,6 @@
 # Figure 2C: heatmap of H3K9me3 enrichment over each TE consensus in ovaries and testes of each species (TEs clustered)
 # Run from scripts/figures/:  Rscript Figure2C_TE_H3K9me3_enrichment_heatmap.R
-# Input:   reference/tables/nasuta_group_all_TE_no044_chip_enrich_avg.txt  (chip-seq/scripts/09_chipseq_make_TE_enrich_table.R)
+# Input:   reference/tables/nasuta_group_all_TE_chip_enrich_avg.txt  (chip-seq/scripts/08_chipseq_make_TE_enrich_table.R)
 
 library(dplyr)
 library(data.table)
@@ -12,7 +12,7 @@ library(grid)
 enrich_tab_dir <- "../../reference/tables/"
 out_dir <- "../../plots/"
 dir.create(out_dir, showWarnings = F)
-enrich_tab_file <- "nasuta_group_all_TE_no044_chip_enrich_avg.txt"
+enrich_tab_file <- "nasuta_group_all_TE_chip_enrich_avg.txt"
 out_file <- "Figure2C_TE_H3K9me3_enrichment_heatmap.pdf"
 
 ### --- Load Data --- ###

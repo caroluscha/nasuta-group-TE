@@ -79,7 +79,7 @@ run_rnaseq_star_mapping() {
 
     echo "Starting STAR genome mapping for: $sample_id (genome: $genome)"
 
-    # Spliced RNA-seq mapping (index built with GTF in 02_rnaseq_prep_star_index.sh)
+    # Spliced RNA-seq mapping (index built with GTF in reference/scripts/setup/13_index_star.sh)
     STAR --genomeDir "$star_index" \
          --readFilesIn "$read1" "$read2" \
          --readFilesCommand "$readcmd" \
