@@ -12,7 +12,6 @@ library(Rfast)
 library(gridExtra)
 library(grid)
 library(cowplot)
-library(ggpubr)
 library(ggsignif)
 
 ###directories (Relative paths from scripts/figures/)
@@ -94,9 +93,9 @@ for (i in seq_along(species_full)) {
   setorder(pre_tab, chrom_class, chr_pos)
   pre_tab[, position := as.numeric(c(1:length(ova_enrich_rep[[ 1 ]] ) ))]
 
-  hi_rep_nwind <- nrow(frac_repeat[V7 > 0.5])
+  hi_rep_nwind <- nrow(frac_repeat[V7 >= 0.5])
   lo_rep_nwind <- nrow(frac_repeat[V7 < 0.5])
-  rep_wind <-  ifelse(frac_repeat$V7 > 0.5, paste0("High Repeat \n(", hi_rep_nwind, " Windows)"),
+  rep_wind <-  ifelse(frac_repeat$V7 >= 0.5, paste0("High Repeat \n(", hi_rep_nwind, " Windows)"),
                       paste0("Low/Moderate Repeat \n(", lo_rep_nwind, " Windows)"))
 
   pre_tab_ova <- data.table("chr" = ova_enrich_rep$V1,
@@ -178,7 +177,7 @@ for (i in seq_along(species_full)) {
     scale_x_continuous(breaks = chr_ticks, labels = chromosomes_labels) +
     ggtitle(species_full[i]) +
     geom_vline(xintercept = chr_lines) +
-    ylim(c(-6,6)) +
+    coord_cartesian(ylim = c(-6, 6)) +
     ylab('log2(ChIP enrichment)') +
     theme_classic() +
     theme(axis.title.x = element_blank(),
@@ -207,7 +206,6 @@ legend_plot <- ggplot(tab) +
         legend.title = element_text(size = 18)
   )
 shared_legend <- get_legend(legend_plot)
-left_aligned_legend <- gridExtra::arrangeGrob(grobs = list(shared_legend), ncol = 1)
 
 final_plot <- arrangeGrob(
   do.call(grid.arrange, c(all_plots, ncol = 1)),  # stack vertically

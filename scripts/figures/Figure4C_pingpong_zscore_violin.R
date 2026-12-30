@@ -1,61 +1,45 @@
-# Figure 4C: ping-pong z-score violins, ovaries vs testes
+# Figure 4C: ping-pong z-score violins, ovaries vs testes, one panel per species
 # Organized from: raw/nasuta_group_TE_small_RNA/scripts/make_plots/pingpong_violin.R
-# STATUS: organized (paths and helpers updated), not yet reviewed/cleaned
+# Inputs:  reference/tables/TE_piRNA_pingpong_zscores_{avg,weighted_avg}_v3_FILTERED.txt  (small-rna-seq/scripts/16_srnaseq_pingpong_zscore_filter_avg_qc.R)
+# Outputs: plots/Figure4C_pingpong_zscore_violin.pdf            (Figure 4C)
+#          plots/pingpong_zscore_violin_weighted.pdf   (same layout with weighted z-scores; not in the dissertation)
+# n = number of TEs with a z-score (not NA) in each tissue. The y-axis is cut at 50 (coord_cartesian), so violins
+# are computed from all TEs; the number of TEs above 50 is printed on each panel. Dashed line = z of 3.
 library(data.table)
-library(dplyr)
 library(ggplot2)
-library(grid)
 library(patchwork)
 
 ### Directories ###
-TE_list_dir <- "../../reference/te_consensus/"
-sRNA_metadata_dir <- "../../reference/metadata/"
 tables_dir <- "../../reference/tables/"
 out_dir <- "../../plots/"
+dir.create(out_dir, showWarnings = F)
 
 ### File names ###
-TE_list_file <- "nasuta_group_consesus_repeat_list.txt"
-sRNA_metadata_file <- "srnaseq_metadata.tsv"
-#zscore_file <- "TE_piRNA_pingpong_zscores_avg_v3.txt"
 zscore_file <- "TE_piRNA_pingpong_zscores_avg_v3_FILTERED.txt"
-#zscore_weighted_file <- "TE_piRNA_pingpong_zscores_weighted_avg_v3.txt"
 zscore_weighted_file <- "TE_piRNA_pingpong_zscores_weighted_avg_v3_FILTERED.txt"
-CPM_file <- "TE_piRNA_CPM_avgs_miRNA_norm.txt"
-out_violin <- "TE_pingpong_zscore_violin_test.pdf"
-out_violin_weight <- "TE_pingpong_weighted_zscore_violin_test.pdf"
+out_violin <- "Figure4C_pingpong_zscore_violin.pdf"
+out_violin_weight <- "pingpong_zscore_violin_weighted.pdf"
 
 ### Open Files ###
-sRNA_metadata <- fread(file.path(sRNA_metadata_dir, sRNA_metadata_file))
 pingpong_zscore_tab <- fread(file.path(tables_dir, zscore_file))
 pingpong_zscore_weighted_tab <- fread(file.path(tables_dir, zscore_weighted_file))
-CPM_tab <- fread(file.path(tables_dir, CPM_file))
 species <- c("alb", "nas", "kep", "sul", "pal")
 zscore_violin_list <- list()
 weight_zscore_violin_list <- list()
-i <- 1
 
 for (i in seq_along(species)) {
   spec <- species[i]
   spec_ova <- paste0(spec, "_ova")
   spec_tes <- paste0(spec, "_tes")
 
-  zscore_tab <- data.table(TE = pingpong_zscore_tab$TE,
-                           ova_zscore = pingpong_zscore_tab[[(spec_ova)]],
-                           tes_zscore = pingpong_zscore_tab[[(spec_tes)]],
-                           ova_weight_zscore = pingpong_zscore_weighted_tab[[(spec_ova)]],
-                           tes_weight_zscore = pingpong_zscore_weighted_tab[[(spec_tes)]]
-                           )
-
-  ova_zscore_tab <- data.table(TE = pingpong_zscore_tab$TE,
+  ova_zscore_tab <- data.table(TE = pingpong_zscore_tab$feature,
                                zscore = pingpong_zscore_tab[[(spec_ova)]],
                                weight_zscore = pingpong_zscore_weighted_tab[[(spec_ova)]],
-                               CPM = CPM_tab[[spec_ova]],
                                tissue = "ovaries")
 
-  tes_zscore_tab <- data.table(TE = pingpong_zscore_tab$TE,
+  tes_zscore_tab <- data.table(TE = pingpong_zscore_tab$feature,
                                zscore = pingpong_zscore_tab[[(spec_tes)]],
                                weight_zscore = pingpong_zscore_weighted_tab[[(spec_tes)]],
-                               CPM = CPM_tab[[spec_tes]],
                                tissue = "testes")
   combined_zscore_tab <- rbind(ova_zscore_tab, tes_zscore_tab)
 
@@ -97,19 +81,19 @@ for (i in seq_along(species)) {
     extreme_zscore_ovaries <- data.table(x = numeric(0), y = numeric(0), label = character(0))
   }
   extreme_zscore_both <- rbind(extreme_zscore_testes, extreme_zscore_ovaries, fill = TRUE)
-#####
+
   ### For weighted zscores ###
   n_by_tissue_weight <- combined_zscore_tab[!is.na(weight_zscore), .N, by = tissue]
   n_by_tissue_weight[, label := paste0("n = ", N)]
   n_by_tissue_weight[, y := -30]
 
-  # Count TEs with z > 50 in testes
+  # Count TEs with weighted z > 500 in testes
   extreme_count_weight <- combined_zscore_tab[
     tissue == "testes" & !is.na(weight_zscore),
     sum(weight_zscore > 500)
   ]
 
-  # Only create the annotation if at least 1 TE has z > 50
+  # Only create the annotation if at least 1 TE has weighted z > 500
   if (extreme_count_weight > 0) {
     extreme_zscore_testes_weight <- data.table(
       tissue = "testes",
@@ -151,16 +135,9 @@ for (i in seq_along(species)) {
       inherit.aes = FALSE,
       size = 5,
       fontface = "italic",
-      hjust = 0,#ifelse(extreme_zscore_both$tissue == "ovaries", 1, 0),  # left-align on right, right-align on left
+      hjust = 0,
       vjust = 1
     ) +
-    # geom_text(
-    #   data = data.table(x = -0.1, y = 3, label = "z = 3"),
-    #   aes(x = x, y = y, label = label),
-    #   inherit.aes = FALSE,
-    #   size = 5,
-    #   fontface = "italic"
-    # ) +
     scale_y_continuous(
       breaks = c( 0, 3, 10, 20, 30, 40, 50)  # include 3 as a tick
     ) +
@@ -173,10 +150,8 @@ for (i in seq_along(species)) {
           axis.text.x = element_blank(),
           axis.text = element_text(size = 15),
           legend.position = "right",
-          legend.key.size = unit(1, "cm"),       # <-- increase box size
-          legend.text = element_text(size = 20),
-          )
-  zscore_violin
+          legend.key.size = unit(1, "cm"),
+          legend.text = element_text(size = 20))
   zscore_violin_list[[i]] <- zscore_violin
 
   ### CPM weighted zscore ###
@@ -195,15 +170,8 @@ for (i in seq_along(species)) {
       hjust = 0,
       vjust = 1
     ) +
-    # geom_text(
-    #   data = data.table(x = 1.5, y = 50, label = "z = 30"),
-    #   aes(x = x, y = y, label = label),
-    #   inherit.aes = FALSE,
-    #   size = 5,
-    #   fontface = "italic"
-    # ) +
     scale_y_continuous(
-      breaks = c( 0, 30, 100, 200, 300, 400, 500)  # include 3 as a tick
+      breaks = c( 0, 30, 100, 200, 300, 400, 500)  # include 30 as a tick
     ) +
     ylab("ping-pong weighted z-score") +
     coord_cartesian(ylim = c(-20, 500)) +
@@ -213,29 +181,23 @@ for (i in seq_along(species)) {
           axis.title.x = element_blank(),
           axis.text = element_text(size = 15),
           legend.position = "right",
-          legend.key.size = unit(1, "cm"),       # <-- increase box size
-          legend.text = element_text(size = 20),
-
-    )
-  weighted_zscore_violin
+          legend.key.size = unit(1, "cm"),
+          legend.text = element_text(size = 20))
   weight_zscore_violin_list[[i]] <- weighted_zscore_violin
 
 }
 
-zscore_violin_final <- wrap_plots(plotlist = zscore_violin_list, nrow = 1, guides = "collect") &  # <-- ADDED: combine + share legend
-  theme(legend.position = "right"
-  )
-zscore_violin_final
+### Combine species panels (shared legend) and save ###
+zscore_violin_final <- wrap_plots(plotlist = zscore_violin_list, nrow = 1, guides = "collect") &
+  theme(legend.position = "right")
 
 ggsave(paste0(out_dir, out_violin),
        plot = zscore_violin_final,
        width = 25, height = 5, units = "in", device = "pdf"
 )
 
-weight_zscore_violin_final <- wrap_plots(plotlist = weight_zscore_violin_list, nrow = 1, guides = "collect") &  # <-- ADDED: combine + share legend
-  theme(legend.position = "right"
-  )
-weight_zscore_violin_final
+weight_zscore_violin_final <- wrap_plots(plotlist = weight_zscore_violin_list, nrow = 1, guides = "collect") &
+  theme(legend.position = "right")
 
 ggsave(paste0(out_dir, out_violin_weight),
        plot = weight_zscore_violin_final,

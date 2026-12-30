@@ -16,8 +16,8 @@ set -euo pipefail
 # ----------------------------------------------------
 geno_bam_dir="../processed/genome_alignments"
 geno_dir="../../reference/genomes"
-meancov_dir="../processed/coverage/20kb"
-counts_root="../processed/counts"
+meancov_dir="../processed/genome_coverage/20kb"
+counts_root="../processed/genome_coverage"
 meta_dir="../../reference/metadata"
 
 chip_meta="${meta_dir}/chipseq_metadata.tsv"

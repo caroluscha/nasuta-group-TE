@@ -20,7 +20,7 @@ set -euo pipefail
 get_enrich="../../scripts/helper_scripts/get_enrich.R"
 get_avg_enrich="../../scripts/helper_scripts/get_avg_enrich.R"
 meta_dir="../../reference/metadata"
-medcov_file="../processed/coverage/nasuta_group_tes_ova_chip_median_cov_20kb.txt"
+medcov_file="../processed/genome_coverage/nasuta_group_tes_ova_chip_median_cov_20kb.txt"
 
 chip_meta="${meta_dir}/chipseq_metadata.tsv"
 win_sizes=(20kb TE_only)
@@ -30,7 +30,7 @@ win_sizes=(20kb TE_only)
 # ----------------------------------------------------
 tail -n +2 "$chip_meta" | while IFS=$'\t' read -r chip_id input_id spec tis mark rep sample rep_name genome; do
     for win_size in "${win_sizes[@]}"; do
-        counts_dir="../processed/counts/${win_size}"
+        if [[ "$win_size" == "TE_only" ]]; then counts_dir="../processed/featcounts"; else counts_dir="../processed/genome_coverage/${win_size}"; fi
         enrich_dir="../processed/enrich/${win_size}"
         mkdir -p "$enrich_dir"
 
@@ -60,7 +60,7 @@ awk -F '\t' 'NR > 1 && $5 == "H3" && $4 !~ /car/ {h3[$3"_"$4"_"$6] = $1}
              END {for (k in me3) if (k in h3) print me3[k], h3[k], geno[k]}' "$chip_meta" | sort > "$h3_pairs"
 
 while read -r chip_id h3_id genome; do
-    counts_dir="../processed/counts/${h3_win}"
+    counts_dir="../processed/genome_coverage/${h3_win}"
     enrich_dir="../processed/enrich/${h3_win}"
     chip="${counts_dir}/${chip_id}_mappedto${genome}_${h3_win}_sorted_counts.bed"
     h3="${counts_dir}/${h3_id}_mappedto${genome}_${h3_win}_sorted_counts.bed"

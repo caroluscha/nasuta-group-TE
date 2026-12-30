@@ -8,7 +8,7 @@
 set -euo pipefail
 
 # Window BED files made from the .fai files (03_index_samtools_faidx.sh)
-#   ../../genomes/<genome>_20kb.bed                               20kb genome windows (WGS, ChIP-seq, repeat fraction)
+#   ../../genomes/<genome>_20kb.bed                               20kb genome windows (WGS, ChIP-seq, small RNA 19, repeat fraction)
 #   ../../te_consensus/nasuta_group_consesus_repeat.whole.bed     one interval per whole TE consensus (WGS, ChIP-seq)
 #   ../../srna_filters/dvir_miRNA.fasta.wholeseq.bed              one interval per whole miRNA (small RNA 05, 06)
 # Windows follow .fai order, as needed by bedtools coverage -sorted

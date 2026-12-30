@@ -12,7 +12,7 @@ library(data.table)
 ### Directories (Relative paths from scripts/tables/) ###
 tables_dir <- "../../reference/tables/"
 TE_list_dir <- "../../reference/te_consensus/"
-out_dir <- "../../tables/"
+out_dir <- "../../reference/tables/"
 dir.create(out_dir, showWarnings = F)
 
 ### File names ###

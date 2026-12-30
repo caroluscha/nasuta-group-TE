@@ -1,107 +1,67 @@
 #!/bin/bash
-# Map reads to D. virilis miRNAs (for miRNA normalization)
-# Organized from: raw/nasuta_group_TE_small_RNA/scripts/processing_data/runMapping_miRNA_sbatch.sh
-# STATUS: organized (paths and helpers updated), not yet reviewed/cleaned
-# Job name:
-#SBATCH --job-name=map
+#SBATCH --job-name=map_miRNA_srnaseq
 ##SBATCH --partition=          # Uncomment and add partition
 ##SBATCH --account=            # Uncomment and add account
-#SBATCH --ntasks=24
+#SBATCH --cpus-per-task=24
 #SBATCH --time=24:00:00
 
-#single read mapping
-#runMapping FASTQ1#FASTQ2#PREFIX#GENOMEFILE#WORKINGDIRECTORY#GENOMEDIRECTORY
-# ---- merged from helper script run_mapping_sRNA.sh ----
-#
+set -euo pipefail
 
-#modified for single reads
+# Map trimmed small RNA reads (before ncRNA filtering) to the D. virilis mature miRNAs with bowtie (v1),
+# then sort to BAM. miRNA counts are used to pick stable miRNAs for CPM normalization (05, 06, 09).
+# This is a separate branch from the trimmed reads, not a continuation of 02/03: dvir_ncRNA.fasta includes all
+# 328 dvir miRNAs, so ncRNA-filtered reads have no miRNA reads left to count.
+# Same bowtie command and input as the original runMapping_miRNA_sbatch.sh + run_mapping_sRNA.sh
+# Inputs:  ../processed/trimmed_reads/<library>_*R1_001_trimmed.fq.gz       (01_srnaseq_trim_reads.sh)
+#          ../../reference/srna_filters/dvir_miRNA.fasta bowtie index      (reference/scripts/setup/12_index_bowtie.sh)
+# Output:  ../processed/miRNA_alignments/<library>_mappedtodvir_miRNA.sorted.bam      (used by 05)
 
-runMapping_sRNA () {
+# ----------------------------------------------------
+# 1. Global Directories (Relative paths from small-rna-seq/scripts/)
+# ----------------------------------------------------
+reads_dir="../processed/trimmed_reads"
+filter_dir="../../reference/srna_filters"
+out_dir="../processed/miRNA_alignments"
+meta_dir="../../reference/metadata"
 
-    input=$1
-    fastq1=$( echo $1 | cut -f 1 -d \# ) #single end read
-    prefix=$( echo $1 | cut -f 2 -d \# ) #prefix for the output bam file
-    genome=$( echo $1 | cut -f 3 -d \# ) #mapping read to this genome file
-    work_dir=$( echo $1 | cut -f 4 -d \# ) #working directory
-    geno_dir=$( echo $1 | cut -f 5 -d \# ) #genome directory
-    unmapped_reads=$( echo $1 | cut -f 6 -d \# ) #file name of unmapped reads
+srna_meta="${meta_dir}/srnaseq_metadata.tsv"
+MIRNA_FASTA="dvir_miRNA.fasta"
 
-    reads_dir="$work_dir/reads"
-    mapped_dir="$work_dir/mapped"
-    mkdir -p "$reads_dir" "$mapped_dir"
+# Run 4 libraries at a time with 6 threads each (24 CPUs total)
+JOBS=4
+THREADS=6
 
-    read1="$reads_dir/${fastq1}"
-    unmapped_path="$reads_dir/$unmapped_reads"
+mkdir -p "$out_dir"
+export reads_dir filter_dir out_dir MIRNA_FASTA THREADS
 
-    geno_path="${geno_dir}/${genome}"
-    out_bam="$mapped_dir/${prefix}_mappedto${genome%.fa*}.sorted.bam"
-    temp_prefix="$mapped_dir/${prefix}_mappedto${genome%.fa*}_tmp"
+# ----------------------------------------------------
+# 2. miRNA Mapping Function
+# ----------------------------------------------------
+run_srna_miRNA_mapping() {
+    set -e
+    set -o pipefail
 
-    threads="${SLURM_CPUS_PER_TASK:-4}"
+    local library=$1
+    local read1=$(find "$reads_dir" -maxdepth 1 -type f -name "${library}_*R1_001_trimmed.fq.gz" -printf "%p\n" -quit)
+    local index_path="${filter_dir}/${MIRNA_FASTA}"
 
-    [[ -s "$read1" ]] || { echo "ERROR: read file not found or empty: $read1" >&2; exit 1; }
-
-    if [[ ! -s "${geno_path}.1.ebwt" && ! -s "${geno_path}.1.ebwtl" ]]; then
-        echo "ERROR: bowtie index not found: $geno_path" >&2
-        exit 1
+    if [[ -z "$read1" || ! -s "${index_path}.1.ebwt" ]]; then
+        echo "ERROR: Missing trimmed reads or miRNA bowtie index for $library. Skipping."
+        return 0
     fi
 
-    command -v bowtie >/dev/null 2>&1 || { echo "ERROR: bowtie not found in PATH" >&2; exit 1; }
-    command -v samtools >/dev/null 2>&1 || { echo "ERROR: samtools not found in PATH" >&2; exit 1; }
+    local out_bam="${out_dir}/${library}_mappedto${MIRNA_FASTA%.fa*}.sorted.bam"
 
-    [[ -w "$mapped_dir" ]] || { echo "ERROR: cannot write to $mapped_dir" >&2; exit 1; }
-
-	 ## DOUBLE-CHECK EVERYTHING IS ALL READY TO GO
-    echo "Full input string:   $input"
-    echo "Read file (fastq1):  $fastq1"
-    echo "Prefix:              $prefix"
-    echo "Genome index:        $genome"
-    echo "Work dir:            $work_dir"
-    echo "Genome dir:          $geno_dir"
-    echo "Reads dir:           $reads_dir"
-    echo "Mapped dir:          $mapped_dir"
-    echo "Read1 full path:     $read1"
-    echo "Unmapped output:     $unmapped_path"
-    echo "Genome index path:   $geno_path"
-    echo "Sorted BAM output:   $out_bam"
-    echo "Temp prefix:         $temp_prefix"
-    echo "Threads:             $threads"
-
-    bowtie -v 1 -k 1 --best -p "$threads" --un "$unmapped_path" -x "$geno_path" "$read1" -S \
-    | samtools sort -@ $threads -T $temp_prefix -o "$out_bam"
-
+    echo "Library: $library"
+    echo "Reads: $read1"
+    echo "Sorted BAM: $out_bam"
+    bowtie -v 1 -k 1 --best -p "$THREADS" -x "$index_path" "$read1" -S \
+        | samtools sort -@ "$THREADS" -T "${out_dir}/${library}_miRNA_tmp" -o "$out_bam"
 }
-export -f runMapping_sRNA
-# ---- end of run_mapping_sRNA.sh ----
-#files=($(ls ../processed/reads/ | grep fq.gz | grep -v lengthfiltered))
-#geno_dir=../../reference/genomes
-meta_dir=../../reference/metadata
-geno_dir=../../reference/srna_filters
-work_dir=..
-files=($(awk 'NR>1 {print $1}' ${meta_dir}/srnaseq_metadata.tsv))
-j=$((${#files[@]}-1))
+export -f run_srna_miRNA_mapping
 
-genomes=($(awk 'NR>1 {print $9}' ${meta_dir}/srnaseq_metadata.tsv))
-inpt_all=()
-for i in $(seq 0 $j)
-do
-    file=($(ls ${work_dir}/reads | grep .fq | grep fq.gz | grep -v ncRNAfiltered.fq | grep -v trimming | grep -v length | grep ${files[$i]}))
-    #genome=${genomes[$i]}
-    #genome=nasuta_group_consesus_repeat.fasta
-    genome=dvir_miRNA.fasta
-    fasta1=${file}
-    prefix=${file/_S*.fq.gz/}
-    #prefix=${file/.fq/}
-    inpt=${fasta1}#${prefix}#${genome}#${work_dir}#${geno_dir}
-    echo ""
-    echo "${files[$i]}"
-    echo "genome:${genome}"
-    echo "inpt:$inpt"
-    echo "fasta1:$fasta1"
-    echo "prefix:$prefix"
-    inpt_all+=($inpt)
-    #runMapping_sRNA $inpt
-done
+# every library in the small RNA metadata (column 1)
+awk -F '\t' 'NR > 1 {print $1}' "$srna_meta" | \
+    parallel --line-buffer --jobs "$JOBS" run_srna_miRNA_mapping {1}
 
-parallel -j 4 runMapping_sRNA ::: ${inpt_all[@]}
-
+echo "miRNA mapping complete! BAM files saved to $out_dir."

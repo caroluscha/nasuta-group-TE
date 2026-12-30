@@ -39,7 +39,6 @@ meta_all <- data.frame(sample = meta_tab$Sample_ID,
 
 ###define tables, lists, and variables
 species_all <- c("alb","kep", "nas", "pal", "sul")
-species_full <- c("D. albomicans", "D. kepuluana", "D. nasuta", "D. pallidifrons", "D.s. sulfurigaster")
 
 for (count_type in names(count_types)) {
 for (i in seq_along(species_all)){

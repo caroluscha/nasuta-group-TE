@@ -1,8 +1,5 @@
-library(dplyr)
 library(data.table)
-library(zoo)
 library(optparse)
-library(tools)
 
 parser <- OptionParser(usage = "takes a list of bed graph files with the 4th row being the average
                        coverage of the window and calculates the median of the average coverage")

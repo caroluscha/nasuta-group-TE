@@ -13,7 +13,6 @@
 #          <genome>.fasta.out_other_repeats_noTE.saf / .bed
 #          BEDs from SAFs: chr, start - 1, end, name, 0, strand
 
-library(dplyr)
 library(data.table)
 
 ### Directories (Relative paths from reference/scripts/setup/) ###

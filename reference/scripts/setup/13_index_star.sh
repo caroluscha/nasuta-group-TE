@@ -7,7 +7,7 @@
 
 set -euo pipefail
 
-# STAR index for each species genome, built with its gene GTF (RNA-seq mapping, rna-seq 03)
+# STAR index for each species genome, built with its gene GTF (RNA-seq mapping, rna-seq 02)
 # Run from reference/scripts/setup/
 # Inputs:  ../../genomes/<genome>.fasta
 #          ../../annotations/<genome>.fasta.gtf     (05_make_gene_gff_gtf.sh)

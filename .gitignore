@@ -34,6 +34,10 @@ reference/genomes/*
 # TE consensus library is small and custom, so it is committed
 !reference/te_consensus/nasuta_group_consesus_repeat.fasta
 
+# D. virilis ncRNA (miRBase + Rfam) and miRNA references for small RNA filtering/mapping are small, so they are committed
+!reference/srna_filters/dvir_ncRNA.fasta
+!reference/srna_filters/dvir_miRNA.fasta
+
 # HPC job logs
 *.out
 *.err

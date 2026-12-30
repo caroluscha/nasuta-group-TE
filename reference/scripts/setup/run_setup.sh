@@ -11,9 +11,10 @@ set -euo pipefail
 #
 # Files to supply first:
 #   ../../genomes/       <genome>.fasta (5 species), dmel-all-chromosome-r6.61.fasta
-#   ../../te_consensus/  nasuta_group_consesus_repeat.fasta
 #   ../../annotations/   <genome>.fasta.gff (gene annotation)
-#   ../../srna_filters/  dvir_ncRNA.fasta, dvir_miRNA.fasta
+#
+# Already in the repo: ../../te_consensus/nasuta_group_consesus_repeat.fasta (TE consensus library),
+#                     ../../srna_filters/dvir_ncRNA.fasta, dvir_miRNA.fasta
 #
 # Steps that find their output already made skip it, so this can be re-run.
 

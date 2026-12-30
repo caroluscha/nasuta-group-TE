@@ -10,7 +10,7 @@ set -euo pipefail
 # Count ChIP and input reads over each TE family with featureCounts, using the species genome BAMs (03)
 # and the TE-only RepeatMasker annotation. Multimapping and overlapping reads count fractionally.
 # From the original subcounts.sh (featureCounts) and featurecounts2bed.R (counts -> BED)
-# Output: ../processed/counts/TE_only/<sample>_mappedto<genome>_TE_only_sorted_counts.bed
+# Output: ../processed/featcounts/<sample>_mappedto<genome>_TE_only_sorted_counts.bed
 #         (columns: TE, 0, TE length, read count; used for TE enrichment in 07)
 
 # ----------------------------------------------------
@@ -18,14 +18,13 @@ set -euo pipefail
 # ----------------------------------------------------
 bam_dir="../processed/genome_alignments"
 saf_dir="../../reference/annotations"
-fc_dir="../processed/featurecounts/TE_only"
-counts_dir="../processed/counts/TE_only"
+fc_dir="../processed/featcounts"
 meta_dir="../../reference/metadata"
 
 chip_meta="${meta_dir}/chipseq_metadata.tsv"
 THREADS=12
 
-mkdir -p "$fc_dir" "$counts_dir"
+mkdir -p "$fc_dir"
 
 # ----------------------------------------------------
 # 2. featureCounts for every ChIP and input library
@@ -40,7 +39,7 @@ awk -F '\t' 'NR > 1 {print $1, $9; print $2, $9}' "$chip_meta" | sort -u | while
     fi
 
     fc_out="${fc_dir}/${sample_id}_mappedto${genome}_TE_only_subcounts.txt"
-    counts_bed="${counts_dir}/${sample_id}_mappedto${genome}_TE_only_sorted_counts.bed"
+    counts_bed="${fc_dir}/${sample_id}_mappedto${genome}_TE_only_sorted_counts.bed"
 
     echo "bam file: $bam"
     echo "saf file: $saf"

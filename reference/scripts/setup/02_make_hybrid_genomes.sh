@@ -8,7 +8,7 @@
 set -euo pipefail
 
 # Make a species + D. melanogaster (spike-in) hybrid genome for each species, for ChIP-seq mapping
-# Indexed later by 03_index_samtools_faidx.sh and 08_index_bwa.sh
+# Indexed later by 03_index_samtools_faidx.sh and 11_index_bwa.sh
 # Run from reference/scripts/setup/
 # Inputs:  ../../genomes/<genome>.fasta, ../../genomes/dmel-all-chromosome-r6.61.fasta
 # Output:  ../../genomes/<genome>_dmel-all-chromosome-r6.61_hybrid_genome.fasta

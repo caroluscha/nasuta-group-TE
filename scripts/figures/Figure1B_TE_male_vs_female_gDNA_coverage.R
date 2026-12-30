@@ -6,7 +6,6 @@
 library(data.table)
 library(ggplot2)
 library(patchwork)
-library(Cairo)
 
 ### Directories (Relative paths from scripts/figures/) ###
 tables_dir <- "../../reference/tables/"

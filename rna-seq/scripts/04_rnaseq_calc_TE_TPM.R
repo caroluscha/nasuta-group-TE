@@ -126,11 +126,8 @@ for (i in seq_along(species)) {
     gene_counts_tab[, (replicate_name) := gene_counts]
     ###
   }
-  ###### Get repeat + gene RPK sums ######
-  all_counts_tab <- rbind(gene_counts_tab, rep_counts_tab)
-  all_cols <- names(all_counts_tab)[-1:-2]
-  all_TPM_tab <- all_counts_tab[, (all_cols) := lapply(.SD, function(x) (x / Length) * 1000), .SDcols = all_cols]
-  all_sums <- all_TPM_tab[, lapply(.SD, sum), .SDcols = all_cols]
+  ###### Replicate column names ######
+  all_cols <- names(rep_counts_tab)[-1:-2]
   ###
 
   ###### Calculate gene TPM ######
@@ -179,7 +176,6 @@ for (i in seq_along(species)) {
   stopifnot(identical(TE_cols, names(gene_medians)))
   ### Normalize counts by length of TE x 1000 to get TE RPK
   TE_TPM_tab <- TE_TPM_tab[, (TE_cols) := lapply(.SD, function(x) (x / Length) * 1000), .SDcols = TE_cols]
-  TE_sums <- TE_TPM_tab[, lapply(.SD, sum, na.rm = TRUE), .SDcols = TE_cols]
 
   ### Normalize RPK by sum of Gene TPM
   TE_TPM_tab[, (TE_cols) := Map(function(x, m) x / m * 1e6, .SD, gene_sums), .SDcols = TE_cols]

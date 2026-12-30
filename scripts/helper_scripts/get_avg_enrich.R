@@ -2,7 +2,6 @@
 # Usage: Rscript get_avg_enrich.R --enrich ENRICH1,ENRICH2,ENRICH3 --out OUT_avg.enrich
 library(optparse)
 library(data.table)
-library(tools)
 
 print(paste0("Using ", as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", "1")), " cores"))
 setDTthreads(as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", "1")))

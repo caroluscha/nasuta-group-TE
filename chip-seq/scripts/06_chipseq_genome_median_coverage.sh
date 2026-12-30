@@ -13,8 +13,8 @@ set -euo pipefail
 # 1. Global Directories & Parameters (Relative paths from chip-seq/scripts/)
 # ----------------------------------------------------
 med_cov="../../scripts/helper_scripts/get_med_cov.R"
-cov_dir="../processed/coverage/20kb"
-out_dir="../processed/coverage"
+cov_dir="../processed/genome_coverage/20kb"
+out_dir="../processed/genome_coverage"
 
 WIN_LABEL="20kb"
 

@@ -2,7 +2,6 @@
 # Run from scripts/figures/:  Rscript Figure2C_TE_H3K9me3_enrichment_heatmap.R
 # Input:   reference/tables/nasuta_group_all_TE_chip_enrich_avg.txt  (chip-seq/scripts/08_chipseq_make_TE_enrich_table.R)
 
-library(dplyr)
 library(data.table)
 library(ComplexHeatmap)
 library(circlize)

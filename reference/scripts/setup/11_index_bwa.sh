@@ -8,9 +8,9 @@
 set -euo pipefail
 
 # BWA indexes
-#   species genomes  -> WGS mapping (wgs 04)
-#   TE consensus     -> WGS and ChIP-seq mapping to TEs (wgs 03, chip-seq 05)
-#   hybrid genomes   -> ChIP-seq mapping with the dmel spike-in (chip-seq 03)
+#   species genomes  -> WGS mapping to the genome (wgs 03)
+#   TE consensus     -> WGS mapping to TEs (wgs 02)
+#   hybrid genomes   -> ChIP-seq mapping with the dmel spike-in (chip-seq 02)
 # Run from reference/scripts/setup/
 
 geno_dir="../../genomes"

@@ -9,7 +9,7 @@ set -euo pipefail
 
 # Bowtie (v1) indexes for small RNA mapping; index name = FASTA path (e.g. dalbomicans_03.fasta.1.ebwt)
 #   dvir ncRNA       -> ncRNA filtering (small-rna-seq 02)
-#   species genomes  -> genome mapping (small-rna-seq 03)
+#   species genomes  -> genome mapping (small-rna-seq 03, and 18 for all reads)
 #   dvir miRNA       -> miRNA mapping (small-rna-seq 04)
 # Run from reference/scripts/setup/
 

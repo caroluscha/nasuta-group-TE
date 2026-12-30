@@ -5,7 +5,6 @@
 # Input:  ../../te_consensus/nasuta_group_consesus_repeat.fasta.fai   (03_index_samtools_faidx.sh)
 # Output: ../../te_consensus/nasuta_group_consesus_repeat_list.txt    (no header; columns: TE, Class, Family, Length)
 
-library(dplyr)
 library(data.table)
 library(stringr)
 
